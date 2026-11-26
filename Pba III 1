@@ -1,0 +1,47 @@
+class Resident:
+    def __init__(self, name, flat_no, maintenance_fee, status):
+        self.name = name
+        self.flat_no = flat_no
+        self.maintenance_fee = maintenance_fee
+        # Categorize maintenance status as Paid or Pending
+        self.status = "Paid" if status.strip().lower() == "paid" else "Pending"
+
+    def display_details(self):
+        print(f"Name            : {self.name}")
+        print(f"Flat Number     : {self.flat_no}")
+        print(f"Maintenance Fee : {self.maintenance_fee}")
+        print(f"Status          : {self.status}")
+        print("-" * 30)
+
+
+class Society:
+    def __init__(self):
+        self.residents = []
+
+    def add_resident(self, resident):
+        self.residents.append(resident)
+
+    def display_all_details(self):
+        print("\n=== Apartment Maintenance Details ===")
+        if not self.residents:
+            print("No resident records found.")
+            return
+        for resident in self.residents:
+            resident.display_details()
+
+
+# Main program
+society = Society()
+
+n = int(input("Enter number of residents: "))
+for i in range(n):
+    print(f"\nEnter details for Resident {i + 1}:")
+    name = input("Resident Name: ")
+    flat_no = input("Flat Number: ")
+    fee = float(input("Maintenance Fee: "))
+    status = input("Maintenance Status (Paid/Pending): ")
+
+    res = Resident(name, flat_no, fee, status)
+    society.add_resident(res)
+
+society.display_all_details()
