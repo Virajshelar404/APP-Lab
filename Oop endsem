@@ -1,0 +1,39 @@
+class Consumer:
+    def __init__(self, name, consumer_id, bill_amount):
+        self.name = name
+        self.consumer_id = consumer_id
+        self.bill_amount = bill_amount
+
+    def categorize(self):
+        if self.bill_amount >= 1500:
+            return "High Usage"
+        elif self.bill_amount >= 500:
+            return "Moderate Usage"
+        else:
+            return "Low Usage"
+
+    def display(self):
+        print(f"ID: {self.consumer_id} | Name: {self.name} | "
+              f"Bill: Rs.{self.bill_amount} | Category: {self.categorize()}")
+
+
+class WaterBoard:
+    def __init__(self):
+        self.consumers = []
+
+    def add_consumer(self, consumer):
+        self.consumers.append(consumer)
+
+    def display_all(self):
+        print("--- Water Supply Consumer Records ---")
+        for c in self.consumers:
+            c.display()
+
+
+# Main Execution
+board = WaterBoard()
+board.add_consumer(Consumer("Prakash", "W101", 1800))
+board.add_consumer(Consumer("Sunita", "W102", 750))
+board.add_consumer(Consumer("Mohan", "W103", 300))
+
+board.display_all()
